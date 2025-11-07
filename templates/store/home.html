@@ -1,0 +1,57 @@
+{% extends './base.html' %} {% load static %}
+
+<!-- prettier-ignore -->
+
+{% block content %}
+
+<section class="py-5 text-center container">
+  <div class="row py-lg-5">
+    <div class="col-lg-6 col-md-8 mx-auto">
+      <h1 class="fw-bold">Sulcy can't get you wrong!</h1>
+      <p class="lead text-body-secondary">
+        Something short and leading about the collection below—its contents, the
+        creator, etc. Make it short and sweet, but not too short so folks don’t
+        simply skip over it entirely.
+      </p>
+      <p>
+        <a href="#" class="btn btn-primary my-2">Shop Now</a>
+        <a href="#" class="btn btn-secondary my-2">About Us</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="album py-5 bg-body-tertiary">
+  <div class="container">
+    <div class="pb-3 h5">All Products</div>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+      {% for product in products %}
+
+      <div class="col">
+        <div class="card shadow-sm" style="width: 18rem">
+          <img
+            src="{{ product.image.url }}"
+            class="card-img-top img-fluid"
+            alt="..."
+            style="height: 20rem"
+          />
+          <div class="card-body">
+            <h5 class="card-title">
+              <a
+                class="text-dark text-decoration-none"
+                href="{{ product.get_absolute_url }}"
+                >{{ product.name }}</a
+              >
+            </h5>
+            <p class="card-text">{{ product.description }}</p>
+            <a href="#" class="btn btn-primary">Add To Cart</a>
+          </div>
+        </div>
+      </div>
+
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

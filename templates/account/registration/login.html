@@ -1,0 +1,65 @@
+{% extends '../../store/base.html' %} {% load static %} {% block content %}
+
+<style>
+  .container-fluid {
+      max-width: 100%;
+  }
+
+  .account-form input {
+      border: 2px solid #ccc;
+      height: calc(2em + .75rem + 2px);
+  }
+
+  .account-form input:focus {
+      border-color: #1497ff;
+      box-shadow: none;
+  }
+</style>
+
+<div class="container-fluid">
+  <div class="row no-gutter">
+    <div class="col-md-12">
+      <div class="login d-flex align-items-center py-5">
+        <div class="container">
+          <div class="row">
+            <div class="col-12 col-lg-7 mx-auto">
+              <form class="account-form p-4 rounded" method="post">
+                {% csrf_token %}
+                <h3 class="mb-2">Log In</h3>
+                <p class="mb-4">Welcome back!</p>
+                <div>
+                  <label for="email">Email Address</label>
+                  <input class="form-control mb-3" id="email" type="email" name="email" placeholder="me@example.com" required />
+                </div>
+
+                <div>
+                  <label for="password">Password</label>
+                  <input class="form-control mb-3" id="password" type="password" name="password" placeholder="********" required />
+                </div>
+
+                {% for field in login_form %}
+                <p>
+                  {% for error in field.errors %}
+                  <p class="error-color">{{ error }}</p>
+                  {% endfor %}
+                </p>
+                {% endfor %}
+                {% if login_form.non_field_errors %}
+                <div class="error-color">
+                  <p>{{ login_form.non_field_errors }}</p>
+                </div>
+                {% endif %}
+
+                <button class="btn btn-primary btn-block py-2 mb-4 mt-5 fw500 w-100" type="submit">Login</button>
+                <p class="text-center">
+                  <a href="{% url "account:register" %}">Don't have an account? Register</a>
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
